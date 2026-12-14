@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Data Visualisation CA 2: Bootstrap components, custom JavaScript features and hosting details for Mukhammadkarim Umarov's portfolio.">
+  <title>CA 2 Documentation | Mukhammadkarim Umarov</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#documentation">Skip to documentation</a>
+  <header class="navbar"><div class="container"><a class="navbar-brand" href="index.html"><span class="brand-mark" aria-hidden="true">mu.</span> UMAROV</a><a href="index.html">Return to portfolio</a></div></header>
+  <main id="documentation" class="container documentation section-space">
+    <p class="eyebrow">Data Visualisation · CA 2</p>
+    <h1>Portfolio documentation</h1>
+    <p class="lead">Mukhammadkarim Umarov · Software Development · TU Dublin</p>
+    <p>A one-page portfolio built with Bootstrap 5.3.8, custom CSS and plain JavaScript. The layout is written for this portfolio; no prebuilt Bootstrap page template is used. This separate documentation page accompanies the main one-page website.</p>
+
+    <h2>Hosted website</h2>
+    <p><strong>Planned deployment URL:</strong> <a href="https://muha126.github.io/umarov-ca2-portfolio/">https://muha126.github.io/umarov-ca2-portfolio/</a></p>
+
+    <h2>Bootstrap components and layout</h2>
+    <p>The Bootstrap files are included locally in <code>assets/vendor/</code>, so the layout and components do not depend on a CDN being available.</p>
+    <div class="table-responsive"><table class="table"><caption>Bootstrap features used in the main portfolio.</caption><thead><tr><th scope="col">Component / feature</th><th scope="col">Where and why it is used</th></tr></thead><tbody>
+      <tr><td>Containers, responsive grid and gutters</td><td><code>container</code>, <code>row</code>, <code>col-*</code> and <code>g-*</code> throughout the page. Columns stack on smaller devices.</td></tr>
+      <tr><td>Navbar and Collapse</td><td>The top navigation becomes a toggleable menu below the extra-large breakpoint. Links lead to sections on the same page.</td></tr>
+      <tr><td>Buttons and button variants</td><td>Project navigation, CV download, filter reset, contact actions and the modal controls.</td></tr>
+      <tr><td>Cards</td><td>Project cards use <code>card</code>, <code>card-body</code>, <code>card-title</code> and <code>card-text</code>.</td></tr>
+      <tr><td>Badges</td><td>Project categories and expected graduation are shown as short labels.</td></tr>
+      <tr><td>Nav tabs and Tab plugin</td><td>The Education section switches between Year 2, Year 3 and Year 4 module tables.</td></tr>
+      <tr><td>Responsive tables</td><td>Module names and grades use table markup, column headings, captions and <code>table-responsive</code> wrappers.</td></tr>
+      <tr><td>List group</td><td>The achievements panel uses <code>list-group</code> and <code>list-group-item</code>.</td></tr>
+      <tr><td>Form controls and validation styles</td><td>Project search, category selection and the contact message builder use Bootstrap inputs, selects and labels. Our own validation applies <code>is-invalid</code> and displays <code>invalid-feedback</code>.</td></tr>
+      <tr><td>Modal and close button</td><td>“Open contact card” displays contact details and a CV download in a modal. Bootstrap manages the backdrop, focus trapping, dismissal and Escape key.</td></tr>
+      <tr><td>Alerts</td><td>No-JavaScript fallback messages in the main portfolio.</td></tr>
+      <tr><td>Utilities and image classes</td><td>Flexbox, spacing, alignment, typography, <code>img-fluid</code>, <code>visually-hidden</code> and rounded-corner utilities.</td></tr>
+      <tr><td>Colour modes</td><td>The custom theme button changes Bootstrap's <code>data-bs-theme</code> attribute and the portfolio's CSS colours.</td></tr>
+    </tbody></table></div>
+
+    <h2>Custom JavaScript features</h2>
+    <p>These features are implemented in <code>js/script.js</code>. They are separate from Bootstrap's built-in modal, tabs and collapsing menu.</p>
+    <h3 class="h5 mt-4">1. Project search and category filtering</h3>
+    <p>The <code>filterProjects()</code> function combines a case-insensitive keyword search with a selected project area. Cards are shown or hidden as the visitor types or changes the category. A live result count and an empty-results message update dynamically. Reset clears both controls and returns keyboard focus to the search field.</p>
+    <p><strong>Try it:</strong> search for <code>Python</code>, then select Web development to get no matches. Use Reset filters to restore all entries.</p>
+
+    <h3 class="h5 mt-4">2. Contact message validation and dynamic email preview</h3>
+    <p>The form checks the name, email format and a message of at least ten characters after trimming leading and trailing spaces. Invalid fields receive visible feedback and <code>aria-invalid</code>; focus moves to the first error. A valid form generates a subject, message preview and URL-encoded <code>mailto:</code> link. The character counter updates while typing. Editing the form hides the old preview so that stale details cannot be sent.</p>
+    <p><strong>Try it:</strong> select Preview email with empty fields to see validation. Enter valid details and preview again. The email link opens a mail app; the website itself sends and stores nothing.</p>
+
+    <h3 class="h5 mt-4">Additional feature: saved colour preference</h3>
+    <p>The light/dark mode button updates the page's colours and its own accessible pressed state. The preference is saved in <code>localStorage</code> and restored on the next visit. If storage is unavailable, the toggle still works for the current page.</p>
+
+    <h2>Content and brief checklist</h2>
+    <div class="table-responsive"><table class="table"><caption>Portfolio requirements and their locations.</caption><thead><tr><th scope="col">Requirement</th><th scope="col">Location / status</th></tr></thead><tbody>
+      <tr><td>One-page interactive portfolio; at least seven sections</td><td>Eight sections in <code>index.html</code>: Home, About, Education, Projects, Experience, Skills &amp; Achievements, Contact and Interests.</td></tr>
+      <tr><td>Hero with photo, name and discipline</td><td>Home. Personal portrait, full name and Software Development discipline included.</td></tr>
+      <tr><td>About me</td><td>About section, based on the original portfolio's education, projects and work.</td></tr>
+      <tr><td>Education details and module grades</td><td>Education. Software Development at TU Dublin, with module names from the published TU099 outline. Year 2 and Year 3 results are available on request. Both Year 4 semesters are Pending.</td></tr>
+      <tr><td>College projects from Years 2, 3 and 4</td><td>Projects. Cinema Ticketing System is a Year 3 team project; this interactive portfolio is the Year 4 CA project. Developmental AI Agent is labelled as a personal project.</td></tr>
+      <tr><td>Work placement experience</td><td>Experience: IBM Ireland and UzAuto Chevrolet, with dates, role and responsibilities.</td></tr>
+      <tr><td>Skills and achievements</td><td>Skills &amp; Achievements. Claims are based on the supplied original portfolio.</td></tr>
+      <tr><td>Detailed contact section and contact modal</td><td>Contact: email, LinkedIn, GitHub, CV, message builder and a button opening the contact card modal.</td></tr>
+      <tr><td>Hobbies and interests at the end</td><td>Interests is the final content section: motorcycles, gaming and film, based on the interests supplied by the student.</td></tr>
+      <tr><td>Professional presentation and appropriate material</td><td>Readable layout, concise content and a restrained green colour scheme.</td></tr>
+      <tr><td>Two meaningful non-Bootstrap JavaScript features</td><td>Project search/filtering and the message builder, both updating content dynamically.</td></tr>
+      <tr><td>Responsive, usable layout</td><td>Bootstrap breakpoints, collapsible navigation, stacking columns, responsive tables and flexible controls.</td></tr>
+      <tr><td>Hosted website and ZIP with documentation</td><td>This page documents the implementation. The repository contains the complete site and this documentation. Public deployment has not been enabled.</td></tr>
+    </tbody></table></div>
+
+    <h2>Education</h2>
+    <p>Module names are listed in the <a href="https://www.tudublin.ie/study/undergraduate/courses/computing-with-software-development/">TU Dublin Computing with Software Development course outline</a>. Year 2 and 3 results are available on request. Results for both semesters of Year 4 are pending.</p>
+    <h2>Design and UX choices</h2>
+    <ul>
+      <li>Visitors can identify the student and discipline immediately and choose to explore projects or download the CV.</li>
+      <li>Section links, descriptive headings and consistent spacing make the long page easier to scan.</li>
+      <li>Project filtering supports visitors interested in a particular development area.</li>
+      <li>Body text is at least 16px. Labels, visible focus states, a skip link and semantic headings support keyboard and screen-reader access.</li>
+      <li>External links include screen-reader text explaining that they open in a new tab.</li>
+      <li>No flashing CRT effects, forced sound, loading sequences or third-party tracking are used. Reduced-motion preferences are respected.</li>
+      <li>The contact form describes exactly what happens: it prepares a message and opens an email app instead of displaying a false “sent” confirmation.</li>
+    </ul>
+
+    <h2>Files and acknowledgements</h2>
+    <ul>
+      <li><code>index.html</code>: main portfolio content and Bootstrap components.</li>
+      <li><code>css/style.css</code>: custom appearance and responsive adjustments.</li>
+      <li><code>js/script.js</code>: project filtering, message validation and theme preference.</li>
+      <li><code>assets/</code>: CV, personal portrait, favicon and locally bundled Bootstrap files.</li>
+      <li><code>ca-details.html</code>: this required supporting HTML page.</li>
+    </ul>
+    <p>Content is adapted from the supplied original umarov.eu portfolio and CV. Bootstrap is used under the MIT licence; its licence is included in <code>assets/vendor/bootstrap-LICENSE.txt</code>. The hero uses the personal photograph supplied by the student. The project visuals are original CSS illustrations rather than screenshots of project interfaces.</p>
+    <p>Bootstrap reference: <a href="https://getbootstrap.com/docs/5.3/">official documentation</a>.</p>
+    <a class="btn btn-outline-primary mt-3" href="index.html">Return to portfolio</a>
+  </main>
+  <footer class="site-footer"><div class="container">Data Visualisation CA 2 · Mukhammadkarim Umarov</div></footer>
+</body>
+</html>
